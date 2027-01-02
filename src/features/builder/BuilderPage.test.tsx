@@ -304,6 +304,9 @@ describe("BuilderPage", () => {
   it("matches the empty-state snapshot", async () => {
     const { container } = renderPage();
     await screen.findByRole("option", { name: "Sommer 2026" });
+    // The icon drawings belong to lucide-react, which redraws them in minor releases.
+    // Keep each <svg> (its name and size are ours), drop the paths inside.
+    for (const svg of container.querySelectorAll("svg")) svg.replaceChildren();
     expect(container).toMatchSnapshot();
   });
 });
